@@ -8,4 +8,4 @@ class Product:
         return f"{self._name}: {self._price} тг x {self._qty}"
 
     def total(self):
-        pass
+        return self._price * self._qty
