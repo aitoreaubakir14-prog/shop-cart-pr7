@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop Cart</title><link rel="stylesheet" href="/static/style.css">
+<main class="card">
+  <h1>🛒 Shop Cart</h1>
+  <p><a href="/logout">Шығу</a></p>
+  <ul>{% for p in cart %}<li>{{ p }}</li>{% endfor %}</ul>
+  <p>Сомасы: {{ subtotal }} тг<br>Салық: {{ rate }}%<br><b>Барлығы: {{ total|round(2) }} тг</b></p>
+  <form method="post">
+    <input name="name" placeholder="Тауар аты" required>
+    <input name="price" type="number" min="1" placeholder="Бағасы" required>
+    <input name="qty" type="number" min="1" placeholder="Саны" required>
+    <button>Себетке қосу</button>
+  </form>
+</main>
