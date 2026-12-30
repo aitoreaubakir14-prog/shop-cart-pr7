@@ -1,1 +1,1 @@
-TAX_RATE = 12
+TAX_RATE = 10
