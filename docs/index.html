@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🛒 Shop Cart</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef0fb;font-family:system-ui,sans-serif}
+.card{background:#fff;color:#222;padding:32px;border-radius:18px;width:min(85%,480px);box-shadow:0 10px 30px #0002}
+input,button{box-sizing:border-box;width:100%;padding:11px;margin:5px 0;border-radius:9px;border:1px solid #bbc;font:inherit}
+button{background:#4a55c8;color:#fff;border:0;cursor:pointer}
+ul{list-style:none;padding:0}li{padding:10px;margin:6px 0;background:#eef0fb;border-radius:9px}
+[hidden]{display:none}#err{color:#c0392b}
+</style>
+<main class="card">
+<h1>🛒 Shop Cart</h1>
+<form id="login"><input id="u" placeholder="Логин (admin)" required><input id="p" type="password" placeholder="Пароль (1234)" required><button>Кіру</button><p id="err"></p></form>
+<section id="app" hidden><ul id="list"></ul><p id="info"></p>
+<form id="add"><input id="n" type="text" placeholder="Тауар аты" required><input id="pr" type="number" placeholder="Бағасы" required min="1"><input id="q" type="number" placeholder="Саны" required min="1"><button>Қосу</button></form><button id="out">Шығу</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const TAX=14;const items=[["Алма",700,2],["Сүт",550,1]];
+const text=x=>`${x[0]}: ${x[1]} тг x ${x[2]}`;
+const info=()=>{const s=items.reduce((t,x)=>t+x[1]*x[2],0);return `Сомасы: ${s} тг · Салық: ${TAX}% · Барлығы: ${(s*(100+TAX)/100).toFixed(2)} тг`};
+function add(){items.push([$("n").value,+$("pr").value,+$("q").value])}
+function draw(){$("list").replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=text(x);return li}));$("info").textContent=info()}
+$("login").onsubmit=e=>{e.preventDefault();if($("u").value==="admin"&&$("p").value==="1234"){$("login").hidden=true;$("app").hidden=false;draw()}else $("err").textContent="Логин немесе пароль қате"};
+$("add").onsubmit=e=>{e.preventDefault();add();e.target.reset();draw()};
+$("out").onclick=()=>location.reload();
+</script></html>
